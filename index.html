@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru" data-preview>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#041438">
+  <title>Новогодний адвент · 31 декабря — 1 января</title>
+  <meta name="description" content="Пять подарков в зимнем замке. Открывай по одному каждые шесть часов с полуночи 31 декабря по Москве.">
+  <link rel="icon" href="assets/rose.webp">
+  <link rel="preload" href="assets/fonts/GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="calendar.js"></script>
+  <script defer src="gifts.js"></script>
+  <script defer src="advent.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <path id="star" d="M0-10C.9-2.7 2-1 7 0 2 1 .9 2.7 0 10-.9 2.7-2 1-7 0-2-1-.9-2.7 0-10Z" fill="currentColor"/>
+      <path id="tail-down" vector-effect="non-scaling-stroke" d="M3 0C11 18 26 32 47 38C36 27 32 14 33 0"/>
+      <g id="talk-tail">
+        <path class="side" vector-effect="non-scaling-stroke" d="M0 3C10 17 26 26 47 28Q24 35 0 30"/>
+        <use class="bottom" href="#tail-down"/>
+      </g>
+      <g id="vine" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M3 19C34 17 42 13 57 16S90 29 107 19C123 9 106-2 99 5C93 12 103 16 104 10M57 16C73 19 75 4 87 6C97 8 93 17 86 13M30 17Q44 17 54 22C70 32 79 30 85 25"/>
+        <path fill="currentColor" stroke="none" d="M39 17Q26 7 20 12Q20 16 39 17M68 15Q52 4 45 10Q51 16 68 15M67 28Q51 20 44 26Q49 30 67 28M114 14Q118 8 126 7Q125 13 114 14M98 23Q113 22 119 27Q110 31 98 23"/>
+        <circle cx="2" cy="19" r="1.5" fill="currentColor"/>
+      </g>
+      <symbol id="ornament" viewBox="0 0 320 58">
+        <use href="#vine" transform="translate(6 10)"/>
+        <use href="#vine" transform="translate(314 10) scale(-1 1)"/>
+        <use href="#star" transform="translate(140 28) scale(.63)"/>
+        <use href="#star" transform="translate(180 28) scale(.63)"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M160 4V54M154 11L160 17L166 11M154 47L160 41L166 47M144 18L176 40M145 39L175 19M146 25L152 23L151 16M174 25L168 23L169 16M146 33L152 35L151 42M174 33L168 35L169 42"/>
+          <path d="M160 18L166 29L160 40L154 29Z" fill="#071840"/>
+        </g>
+        <use href="#star" transform="translate(160 29) scale(.61)"/>
+      </symbol>
+      <symbol id="lock" viewBox="0 0 24 24">
+        <path d="M6.5 11V8a5.5 5.5 0 0 1 11 0v3" fill="none" stroke="currentColor" stroke-width="2.3"/>
+        <path d="M6 10Q4 10 4 12V20Q4 22 6 22H18Q20 22 20 20V12Q20 10 18 10ZM12 13a1.8 1.8 0 0 1 .9 3.4l.35 2.6h-2.5l.35-2.6A1.8 1.8 0 0 1 12 13Z" fill-rule="evenodd" fill="currentColor"/>
+      </symbol>
+      <symbol id="unlock" viewBox="0 0 24 24">
+        <path d="M7 11V7.5a5 5 0 0 1 10-1M6 11h12q1 0 1 1v8q0 1-1 1H6q-1 0-1-1v-8q0-1 1-1Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="watch" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="77.6" stroke-width="2.6" fill="var(--enamel)" stroke="currentColor"/>
+        <g stroke="currentColor" fill="none">
+          <circle cx="80" cy="80" r="72.5" stroke-width=".75"/>
+          <circle cx="80" cy="80" r="68.5" pathLength="60" stroke-width="3.5" stroke-dasharray=".12 .88"/>
+          <circle cx="80" cy="80" r="67" pathLength="12" stroke-width="7" stroke-dasharray=".045 .955" stroke-dashoffset=".0225"/>
+        </g>
+        <use href="#star" transform="translate(80 131) scale(.8)"/>
+        <path d="M56 126Q63 130 71 131Q62 132 56 126M104 126Q97 130 89 131Q98 132 104 126" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="calendar">
+    <picture class="scenery" aria-hidden="true">
+      <source media="(max-width: 579px)" srcset="assets/terrace-mobile.webp">
+      <source media="(max-aspect-ratio: 1/1)" srcset="assets/winter.webp">
+      <img src="assets/terrace.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="snow" aria-hidden="true"></div>
+    <header>
+      <svg class="flourish" aria-hidden="true"><use href="#ornament"/></svg>
+      <h1>Новогодний адвент</h1>
+      <div class="countdown" data-ui>
+        <p class="caption"><span id="until">До первого подарка</span></p>
+        <div class="timer" role="timer" aria-labelledby="until">
+          <span><b>00</b>часов</span>
+          <span><b>00</b>минут</span>
+          <span><b>00</b>секунд</span>
+        </div>
+        <p class="greeting" hidden>С Новым годом!</p>
+      </div>
+    </header>
+
+    <div class="stage">
+      <img class="host clock" src="assets/hosts.webp" alt="Каминные часы в новогоднем колпаке">
+      <img class="host candle" src="assets/hosts.webp" alt="Говорящий канделябр с тремя свечами">
+      <div class="bubble" data-ui>
+        <svg class="tail" viewBox="0 0 50 42" preserveAspectRatio="none" aria-hidden="true">
+          <use href="#talk-tail"/>
+        </svg>
+        <p id="speech" role="status">Какой подарок откроем? Выбери время!</p>
+      </div>
+
+      <div id="conversation" hidden>
+        <div class="reply from-clock">
+          <svg class="tail" viewBox="0 0 50 42" preserveAspectRatio="none" aria-hidden="true"><use href="#talk-tail"/></svg>
+          <p id="clock-hint"><span class="sr-only">Часы говорят. </span><span class="clock-line"></span></p>
+        </div>
+        <div class="reply from-candle">
+          <svg class="tail" viewBox="0 0 50 42" preserveAspectRatio="none" aria-hidden="true"><use href="#talk-tail"/></svg>
+          <p id="candle-hint"><span class="sr-only">Свечка отвечает. </span><span class="candle-line" aria-live="polite"></span></p>
+        </div>
+        <div class="reply from-cup">
+          <svg class="tail" viewBox="0 0 50 42" preserveAspectRatio="none" aria-hidden="true"><use href="#tail-down"/></svg>
+          <p id="cup-hint"><span class="sr-only">Чашка говорит. </span><span class="cup-line"></span></p>
+        </div>
+        <img class="cup" src="assets/cup.webp" width="1312" height="1199" alt="Улыбающаяся чашка какао с зефирками">
+        <div class="hint-actions">
+          <button type="button" class="to-gift" aria-haspopup="dialog" aria-describedby="clock-hint candle-hint">
+            К подарку
+          </button>
+          <button type="button" class="later" hidden>Позже</button>
+          <div class="answers" role="group" aria-labelledby="clock-hint" hidden>
+            <button type="button" class="messy" aria-describedby="clock-hint">Грязнулька</button>
+            <button type="button" class="tidy" aria-describedby="clock-hint">Чистюлька</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="times" role="group" aria-label="Выбери время подарка по Москве" data-ui></div>
+    <noscript>Включите JavaScript, чтобы открывать подарки. Начало 31 декабря в 00:00 по Москве. Следующие открытия в 06:00, 12:00, 18:00 и в полночь 1 января.</noscript>
+  </main>
+
+  <template id="slot">
+    <button class="slot" type="button" aria-controls="speech">
+      <svg class="watch" aria-hidden="true"><use href="#watch"/></svg>
+      <svg class="status" aria-hidden="true"><use href="#lock"/></svg>
+      <time><span class="time"></span><span class="date"></span></time>
+    </button>
+  </template>
+
+  <dialog aria-labelledby="message" data-ui>
+    <div class="inside">
+      <button class="close" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="25" height="25" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14m-14 0L19 5"/></svg>
+      </button>
+      <button class="present" type="button" aria-label="Открыть подарок" autofocus>
+        <span class="certificate" id="certificate" hidden>
+          <!-- certificate-start -->
+          <svg class="certificate-frame" aria-hidden="true" viewBox="0 0 500 260">
+            <defs>
+              <linearGradient id="foil" x2="1" y2=".6">
+                <stop stop-color="#9d541d"/><stop offset=".25" stop-color="#efbd57"/>
+                <stop offset=".55" stop-color="#ae611e"/><stop offset=".83" stop-color="#ffdc84"/>
+                <stop offset="1" stop-color="#a65312"/>
+              </linearGradient>
+              <linearGradient id="rouge" x2="0" y2="1">
+                <stop stop-color="#de2e42"/><stop offset=".47" stop-color="#901129"/>
+                <stop offset=".58" stop-color="#f44a58"/><stop offset="1" stop-color="#a3072a"/>
+              </linearGradient>
+              <g id="corner" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M17 79Q18 49 37 42C51 37 51 24 40 25C32 26 34 36 39 33M79 17Q49 18 42 37C37 51 24 51 25 40C26 32 36 34 33 39"/>
+                <path fill="currentColor" stroke="none" d="M18 60Q24 45 19 34Q14 44 18 60M60 18Q45 24 34 19Q44 14 60 18"/>
+                <use href="#star" transform="translate(22 22) scale(.8)"/>
+              </g>
+            </defs>
+            <g stroke="url(#foil)" fill="none">
+              <rect x="3" y="3" width="494" height="254" rx="14" stroke-width="6"/>
+              <rect x="11" y="11" width="478" height="238" rx="7" stroke-width="1.5"/>
+              <path d="M52 17H448Q448 52 483 52V208Q448 208 448 243H52Q52 208 17 208V52Q52 52 52 17Z"/>
+            </g>
+            <use href="#corner"/><use href="#corner" transform="translate(500 0) scale(-1 1)"/>
+            <use href="#corner" transform="translate(0 260) scale(1 -1)"/>
+            <use href="#corner" transform="translate(500 260) scale(-1 -1)"/>
+            <use href="#vine" transform="translate(98 39) scale(.82)"/>
+            <use href="#vine" transform="translate(402 39) scale(-.82 .82)"/>
+            <g transform="translate(250 52) rotate(-8)">
+              <path fill="url(#rouge)" d="M-45 0C-27-4-20-26-5-17Q0-13 5-17C20-25 29-5 45 0Q20 0 8-2Q0-1-8-2Q-22 0-45 0M-44 1Q-22 3-10 2Q0 5 10 2Q26 3 44 1C24 7 28 22 0 22C-26 22-25 8-44 1"/>
+              <path fill="#ffb5a8" d="M-26-8Q-15-21-9-15Q-15-17-26-8M-18 10Q-9 16 6 14Q-9 20-18 10"/>
+            </g>
+            <path fill="none" stroke="currentColor" d="M153 218H231M269 218H347"/>
+            <use href="#star" transform="translate(250 218)"/>
+            <use href="#star" transform="translate(235 218) scale(.45)"/>
+            <use href="#star" transform="translate(265 218) scale(.45)"/>
+          </svg>
+          <span class="certificate-title">Подарочный сертификат</span>
+          <span class="certificate-name" lang="en">LIPS</span>
+          <!-- certificate-end -->
+        </span>
+        <span class="base" aria-hidden="true"></span>
+        <span class="magic" aria-hidden="true">
+          <svg class="glints" viewBox="0 0 160 60">
+            <use href="#star" transform="translate(46 22) scale(.8)"/>
+            <use href="#star" transform="translate(88 36)"/>
+            <use href="#star" transform="translate(121 42) scale(.55)"/>
+            <use href="#star" transform="translate(68 46) scale(.44)"/>
+            <use href="#star" transform="translate(23 39) scale(.38)"/>
+          </svg>
+        </span>
+        <span class="lid" aria-hidden="true"></span>
+      </button>
+      <div class="result">
+        <h2 id="message" aria-live="polite"></h2>
+        <button class="action" type="button">К календарю</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

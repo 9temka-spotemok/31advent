@@ -1,0 +1,17 @@
+.data/
+*.sqlite
+*.sqlite-*
+node_modules/
+advent-server.zip
+.env
+.env.*
+/.taste-skill/
+
+# Автономные сборки создаёт npm run build:offline
+/Новогодний адвент.html
+/Новогодний адвент — по расписанию.html
+
+# Черновые варианты иллюстраций
+/assets/boxes.webp
+/assets/castle.webp
+/assets/open.webp

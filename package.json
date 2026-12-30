@@ -1,0 +1,12 @@
+{
+  "name": "winter-advent-2026",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test tests/calendar.test.js tests/progress.test.cjs tests/server.test.cjs",
+    "test:browser": "node tests/server-flow.cjs && node tests/flow.cjs",
+    "build:offline": "node tools/standalone.js"
+  }
+}
