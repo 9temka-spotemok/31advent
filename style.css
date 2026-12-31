@@ -585,6 +585,7 @@ h2 { color: var(--light-gold); font: 400 clamp(41px, min(10.9vw, 8.6svh), 92px)/
   min-height: 0;
   object-fit: contain;
   filter: drop-shadow(0 8px 7px #000b28a8);
+  pointer-events: none;
   user-select: none;
 }
 .tea .hint-actions { margin: 0; }
