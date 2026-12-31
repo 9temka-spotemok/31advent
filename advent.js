@@ -18,6 +18,12 @@
   const toGift = select(".to-gift");
   const later = select(".later");
   const certificate = select(".certificate");
+  const openLetter = select(".open-letter");
+  const letter = select("#letter");
+  const letterBody = select("#letter-body");
+  const letterScroll = select(".letter-scroll");
+  const letterNext = select(".letter-next");
+  const letterBack = select(".letter-back");
   const answers = select(".answers");
   const messy = select(".messy");
   const until = select("#until");
@@ -137,8 +143,15 @@
       hints = data.hints;
       opened.clear();
       data.opened.forEach(i => opened.add(i));
-      if (data.certificate && !certificate.childElementCount) certificate.innerHTML = data.certificate;
-      if (!data.certificate) certificate.replaceChildren();
+      if (data.certificate && data.letter) {
+        if (!certificate.childElementCount) certificate.innerHTML = data.certificate;
+        if (!letterBody.childElementCount) letterBody.innerHTML = data.letter;
+      } else {
+        if (letter.open) letter.close();
+        if (dialog.open && !certificate.hidden) dialog.close();
+        certificate.replaceChildren();
+        letterBody.replaceChildren();
+      }
       const untilNext = slots[data.available] ? slots[data.available].moment - data.now : Infinity;
       nextSync = sample + Math.min(15000, untilNext);
       syncFailed = false;
@@ -244,6 +257,7 @@
     present.disabled = false;
     giftCup.hidden = true;
     certificate.hidden = true;
+    openLetter.hidden = true;
     dialog.classList.remove("replay");
     dialog.classList.toggle("finale", Boolean(hints[index].certificate));
     back.removeAttribute("aria-describedby");
@@ -272,10 +286,30 @@
     present.disabled = true;
     giftCup.hidden = index !== cupIndex;
     certificate.hidden = !hints[index].certificate;
+    openLetter.hidden = certificate.hidden || !letterBody.childElementCount;
     if (!certificate.hidden) back.setAttribute("aria-describedby", certificate.id);
     select("#message").textContent = index === slots.length - 1 ? "С Новым годом!" : "Подарок открыт!";
-    back.focus({ preventScroll: true });
+    (openLetter.hidden ? back : openLetter).focus({ preventScroll: true });
   }
+
+  openLetter.addEventListener("click", () => {
+    letter.showModal();
+    letterScroll.scrollTo({ top: 0, behavior: "instant" });
+  });
+  letterNext.addEventListener("click", () => {
+    letterScroll.scrollBy(0, letterScroll.clientHeight * .82);
+  });
+  new IntersectionObserver(([entry]) => {
+    letterNext.hidden = entry.isIntersecting;
+  }, { root: letterScroll, rootMargin: "0px 0px -48px" }).observe(letterBack);
+  select(".letter-close").addEventListener("click", () => letter.close());
+  letterBack.addEventListener("click", () => {
+    letter.close();
+    dialog.close();
+  });
+  letter.addEventListener("click", event => {
+    if (event.target === letter) letter.close();
+  });
 
   back.addEventListener("click", () => dialog.close());
   select(".close").addEventListener("click", () => dialog.close());

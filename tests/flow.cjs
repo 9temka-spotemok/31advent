@@ -48,6 +48,8 @@ async function check(browser, file) {
   const gift = dialog.locator("button.present");
   const giftCup = dialog.locator(".gift-cup");
   const certificate = dialog.locator(".certificate");
+  const openLetter = dialog.locator(".open-letter");
+  const letter = page.locator("#letter");
   const calendarCup = page.locator(".calendar-cup");
   let openedCup = false;
   const message = dialog.locator("#message");
@@ -153,6 +155,7 @@ async function check(browser, file) {
       assert.ok(await gift.isVisible() && await gift.isEnabled());
       assert.ok(await giftCup.isHidden());
       assert.ok(await certificate.isHidden());
+      assert.ok(await openLetter.isHidden());
       assert.equal(await message.innerText(), "Нажми на подарок");
       assert.deepEqual(await state(), before);
       if (step === "close" || step === "Escape") {
@@ -164,10 +167,22 @@ async function check(browser, file) {
         else await gift.press("Enter");
         assert.ok(await gift.isDisabled());
         assert.equal(await certificate.isVisible(), index === 4);
+        assert.equal(await openLetter.isVisible(), index === 4);
         if (index === 4) {
           const text = await certificate.innerText();
           assert.match(text, /Подарочный\s+сертификат/iu);
           assert.match(text, /\bLIPS\b/);
+          assert.ok(await letter.isHidden());
+          await openLetter.click();
+          assert.ok(await letter.isVisible());
+          const body = (await letter.locator("#letter-body").innerText()).replace(/\s+/g, " ");
+          assert.match(body, /Моей любимой девочке/);
+          assert.match(body, /Я люблю тебя\. Бесконечно\./);
+          assert.doesNotMatch(body, /Твой, навсегда/);
+          if (step === "click") await letter.locator(".letter-close").click();
+          else await page.keyboard.press("Escape");
+          assert.ok(await letter.isHidden());
+          assert.ok(await certificate.isVisible());
         }
         assert.equal(await giftCup.isVisible(), index === 1);
         if (index === 1) {

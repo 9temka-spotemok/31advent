@@ -81,6 +81,7 @@ async function unwrap(page, index) {
 
     serverMs = Date.parse("2027-01-01T00:00:00+03:00");
     await check(b, "ready opened ready ready ready", "visibilitychange");
+    assert.equal((await b.locator("#letter-body").textContent()).trim(), "");
     await unwrap(b, 4);
     await check(b, "ready opened ready ready opened");
     const certificate = b.locator("dialog[open] .certificate");
@@ -90,8 +91,18 @@ async function unwrap(page, index) {
     await a.locator(".slot").nth(4).click();
     await a.locator("dialog[open] .certificate").waitFor();
     assert.match(await a.locator(".certificate").innerText(), /\bLIPS\b/);
+    for (const page of [b, a]) {
+      await page.locator(".open-letter").click();
+      const body = page.locator("#letter[open] #letter-body");
+      await body.waitFor();
+      assert.match(await body.innerText(), /Я\s+бесконечно\s+тебя\s+люблю\./);
+      await page.locator(".letter-next").click();
+      await page.waitForFunction(() => document.querySelector(".letter-scroll").scrollTop > 0);
+      await page.locator("#letter .letter-back").click();
+      assert.equal(await page.locator("dialog[open]").count(), 0);
+    }
     assert.deepEqual(errors, []);
-    console.log("Серверное время, чашка и сертификат в двух браузерах ✓");
+    console.log("Серверное время, чашка, сертификат и письмо в двух браузерах ✓");
   } finally {
     await Promise.all(browsers.map(browser => browser.close()));
     server.close();

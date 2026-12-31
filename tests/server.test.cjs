@@ -10,6 +10,8 @@ const start = Date.parse("2026-12-31T00:00:00+03:00");
 const interval = 6 * 60 * 60 * 1000;
 const alice = "192.0.2.1";
 const bob = "192.0.2.2";
+const letterTitle = /Моей любимой девочке/;
+const letterText = /Я бесконечно тебя люблю\./;
 
 async function setup(t) {
   let ms = start - 1;
@@ -33,10 +35,17 @@ async function setup(t) {
     const state = JSON.parse(text);
     assert.equal(state.now, ms);
     assert.deepEqual(state.hints, hints.slice(0, state.available));
-    if (state.opened.includes(4)) assert.match(state.certificate, /\bLIPS\b/);
-    else {
+    if (state.opened.includes(4)) {
+      assert.match(state.certificate, /\bLIPS\b/);
+      assert.match(state.letter, letterTitle);
+      assert.match(state.letter, letterText);
+      assert.doesNotMatch(state.letter, /Твой, навсегда/);
+    } else {
       assert.equal(state.certificate, undefined);
+      assert.equal(state.letter, undefined);
       assert.doesNotMatch(text, /\bLIPS\b/);
+      assert.doesNotMatch(text, letterTitle);
+      assert.doesNotMatch(text, letterText);
     }
     return state;
   }
@@ -81,11 +90,13 @@ test("автономные подарки и база недоступны по 
   }
 });
 
-test("публичная страница и скрипт не раскрывают подарки", async t => {
+test("публичная страница и скрипты не раскрывают подарки и письмо", async t => {
   const { request } = await setup(t);
-  for (const path of ["/", "/advent.js"]) {
+  for (const path of ["/", "/index.html", "/advent.js", "/calendar.js"]) {
     const text = await request(path);
     assert.doesNotMatch(text, /\bLIPS\b/);
+    assert.doesNotMatch(text, letterTitle);
+    assert.doesNotMatch(text, letterText);
     for (const line of hints.flatMap(Object.values)) {
       if (typeof line === "string") assert.ok(!text.includes(line), path + " содержит реплику");
     }

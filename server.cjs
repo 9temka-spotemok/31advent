@@ -16,15 +16,20 @@ const read = file => readFileSync(join(__dirname, file));
 
 // У автономного предпросмотра и сайта общая вёрстка, но на сайте нет будущих сюрпризов.
 function publicFiles() {
-  let certificate;
+  let certificate, letter;
   const html = read("index.html").toString()
     .replace(" data-preview", " data-server")
     .replace('<script defer src="gifts.js"></script>', "")
     .replace(/<!-- certificate-start -->(.*?)<!-- certificate-end -->/s, (_, card) => {
       certificate = card.trim();
       return "";
+    })
+    .replace(/<!-- letter-start -->(.*?)<!-- letter-end -->/s, (_, message) => {
+      letter = message.trim();
+      return "";
     });
-  if (!certificate || !html.includes(" data-server") || html.includes("gifts.js")) {
+  if (!certificate || !letter || !html.includes(" data-server") || html.includes("gifts.js")
+      || /<!-- (certificate|letter)-(start|end) -->/.test(html)) {
     throw new Error("Проверьте шаблон календаря в index.html");
   }
   const files = new Map();
@@ -40,7 +45,7 @@ function publicFiles() {
   ]) {
     files.set("/" + file, { type: types[extname(file)], body: read(file) });
   }
-  return { files, certificate };
+  return { files, certificate, letter };
 }
 
 function json(res, code, payload) {
@@ -61,7 +66,7 @@ async function readIndex(req) {
 function createAdventServer({
   database = join(__dirname, ".data", "progress.sqlite"), trustedProxyIp, now = Date.now
 } = {}) {
-  const { files, certificate } = publicFiles();
+  const { files, certificate, letter } = publicFiles();
   if (database !== ":memory:") mkdirSync(dirname(database), { recursive: true, mode: 0o700 });
   const progress = createProgress(database);
 
@@ -97,7 +102,10 @@ function createAdventServer({
     }
     const opened = progress.list(ip, year).filter(i => i < available);
     const result = { now: time, available, opened, hints: hints.slice(0, available) };
-    if (opened.some(i => hints[i].certificate)) result.certificate = certificate;
+    if (opened.some(i => hints[i].certificate)) {
+      result.certificate = certificate;
+      result.letter = letter;
+    }
     json(res, 200, result);
   }
 
